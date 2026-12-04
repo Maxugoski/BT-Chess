@@ -46,25 +46,28 @@ export const MoveHistoryModal: React.FC<MoveHistoryModalProps> = ({
       <View style={styles.backdrop}>
         <View style={styles.sheet}>
           <View style={styles.header}>
-            <Text style={styles.title}>Move History & PGN</Text>
+            <Text style={styles.title}>Move History &amp; PGN</Text>
             <View style={styles.headerActions}>
               <Pressable style={styles.copyBtn} onPress={handleCopyPGN}>
                 {copied ? (
-                  <Check size={16} color="#22C55E" />
+                  <Check size={16} color="#16A34A" />
                 ) : (
-                  <Copy size={16} color="#E2E8F0" />
+                  <Copy size={16} color="#1C1917" />
                 )}
                 <Text style={styles.copyText}>
                   {copied ? 'Copied' : 'Copy PGN'}
                 </Text>
               </Pressable>
               <Pressable style={styles.closeBtn} onPress={onClose}>
-                <X size={20} color="#94A3B8" />
+                <X size={20} color="#78716C" />
               </Pressable>
             </View>
           </View>
 
-          <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
+          <ScrollView
+            style={styles.list}
+            contentContainerStyle={styles.listContent}
+          >
             {pairs.length === 0 ? (
               <Text style={styles.emptyText}>No moves played yet.</Text>
             ) : (
@@ -86,16 +89,14 @@ export const MoveHistoryModal: React.FC<MoveHistoryModalProps> = ({
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.65)',
+    backgroundColor: 'rgba(28, 25, 23, 0.5)',
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#161B22',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
     maxHeight: '72%',
-    borderTopWidth: 1,
-    borderColor: '#2B3442',
     paddingBottom: 24,
   },
   header: {
@@ -105,10 +106,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#252D3A',
+    borderBottomColor: '#EFECE6',
   },
   title: {
-    color: '#F8FAFC',
+    color: '#1C1917',
     fontSize: 17,
     fontWeight: '700',
   },
@@ -121,15 +122,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#232C3B',
+    backgroundColor: '#F7F5F2',
     paddingHorizontal: 12,
     paddingVertical: 7,
-    borderRadius: 8,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#374357',
+    borderColor: '#E7E5E4',
   },
   copyText: {
-    color: '#E2E8F0',
+    color: '#1C1917',
     fontSize: 13,
     fontWeight: '600',
   },
@@ -143,25 +144,25 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   emptyText: {
-    color: '#64748B',
+    color: '#A8A29E',
     textAlign: 'center',
     paddingVertical: 28,
     fontSize: 14,
   },
   moveRow: {
     flexDirection: 'row',
-    paddingVertical: 7,
+    paddingVertical: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#242C38',
+    borderBottomColor: '#EFECE6',
   },
   moveNum: {
-    color: '#64748B',
+    color: '#A8A29E',
     width: 42,
     fontSize: 14,
     fontWeight: '600',
   },
   moveSan: {
-    color: '#F1F5F9',
+    color: '#1C1917',
     flex: 1,
     fontSize: 15,
     fontWeight: '600',

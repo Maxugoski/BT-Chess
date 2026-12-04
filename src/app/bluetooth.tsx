@@ -9,7 +9,7 @@ import {
   StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import {
   Bluetooth,
   Radio,
@@ -29,11 +29,15 @@ import { useGame } from '../context/GameContext';
 
 export default function BluetoothLobbyScreen() {
   const router = useRouter();
+  const params = useLocalSearchParams<{ timeControlId?: string }>();
   const { startGame } = useGame();
+
+  const initialTC =
+    TIME_CONTROLS.find((t) => t.id === params.timeControlId) ?? TIME_CONTROLS[3];
 
   const [tab, setTab] = useState<'join' | 'host'>('join');
   const [playerName, setPlayerName] = useState(btService.getLocalName());
-  const [selectedTime, setSelectedTime] = useState<TimeControl>(TIME_CONTROLS[3]);
+  const [selectedTime, setSelectedTime] = useState<TimeControl>(initialTC);
   const [hostColor, setHostColor] = useState<PieceColor>('w');
 
   const [btState, setBtState] = useState<BTConnectionState>(btService.getState());
@@ -111,22 +115,20 @@ export default function BluetoothLobbyScreen() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
       >
-        {/* Native BLE availability notice */}
         {!nativeAvailable && (
           <View style={styles.noticeCard}>
-            <AlertCircle size={20} color="#FBBF24" />
+            <AlertCircle size={20} color="#B45309" />
             <View style={styles.noticeTextWrap}>
               <Text style={styles.noticeTitle}>
                 Expo Go / Web Preview Detected
               </Text>
               <Text style={styles.noticeDesc}>
-                Real Bluetooth LE requires a Development Build (`npx expo run:android` or `eas build`). You can test the full Bluetooth match flow right now using Simulated BT Link below.
+                Real Bluetooth LE requires a Development Build (`eas build --profile development`). You can test the full Bluetooth match flow right now using Simulated BT Link below.
               </Text>
             </View>
           </View>
         )}
 
-        {/* Player Name */}
         <View style={styles.card}>
           <Text style={styles.label}>Your Display Name</Text>
           <TextInput
@@ -134,20 +136,19 @@ export default function BluetoothLobbyScreen() {
             value={playerName}
             onChangeText={handleNameChange}
             placeholder="Enter your name"
-            placeholderTextColor="#64748B"
+            placeholderTextColor="#A8A29E"
             maxLength={20}
           />
         </View>
 
-        {/* Host / Join Switch */}
         <View style={styles.tabRow}>
           <Pressable
             style={[styles.tabBtn, tab === 'join' && styles.tabBtnActive]}
             onPress={() => setTab('join')}
           >
             <Search
-              size={17}
-              color={tab === 'join' ? '#38BDF8' : '#64748B'}
+              size={16}
+              color={tab === 'join' ? '#FFFFFF' : '#78716C'}
             />
             <Text
               style={[styles.tabText, tab === 'join' && styles.tabTextActive]}
@@ -160,8 +161,8 @@ export default function BluetoothLobbyScreen() {
             onPress={() => setTab('host')}
           >
             <Radio
-              size={17}
-              color={tab === 'host' ? '#38BDF8' : '#64748B'}
+              size={16}
+              color={tab === 'host' ? '#FFFFFF' : '#78716C'}
             />
             <Text
               style={[styles.tabText, tab === 'host' && styles.tabTextActive]}
@@ -171,7 +172,6 @@ export default function BluetoothLobbyScreen() {
           </Pressable>
         </View>
 
-        {/* Status Banner */}
         {statusDetail.length > 0 && (
           <View
             style={[
@@ -182,9 +182,16 @@ export default function BluetoothLobbyScreen() {
             {(btState === 'scanning' ||
               btState === 'connecting' ||
               btState === 'advertising') && (
-              <ActivityIndicator size="small" color="#38BDF8" />
+              <ActivityIndicator size="small" color="#C79B71" />
             )}
-            <Text style={styles.statusText}>{statusDetail}</Text>
+            <Text
+              style={[
+                styles.statusText,
+                btState === 'error' && styles.statusErrorText,
+              ]}
+            >
+              {statusDetail}
+            </Text>
           </View>
         )}
 
@@ -200,9 +207,9 @@ export default function BluetoothLobbyScreen() {
                     : handleScan
                 }
               >
-                <Bluetooth size={15} color="#FFFFFF" />
+                <Bluetooth size={14} color="#FFFFFF" />
                 <Text style={styles.scanBtnText}>
-                  {btState === 'scanning' ? 'Stop Scan' : 'Scan'}
+                  {btState === 'scanning' ? 'Stop' : 'Scan'}
                 </Text>
               </Pressable>
             </View>
@@ -222,13 +229,13 @@ export default function BluetoothLobbyScreen() {
                     onPress={() => btService.connectToPeer(peer)}
                   >
                     <View style={styles.peerInfo}>
-                      <Bluetooth size={18} color="#38BDF8" />
+                      <Bluetooth size={18} color="#C79B71" />
                       <Text style={styles.peerName}>{peer.name}</Text>
                     </View>
                     <View style={styles.peerRight}>
                       {peer.rssi !== null && (
                         <View style={styles.rssiBadge}>
-                          <Signal size={13} color="#94A3B8" />
+                          <Signal size={13} color="#78716C" />
                           <Text style={styles.rssiText}>{peer.rssi} dBm</Text>
                         </View>
                       )}
@@ -296,25 +303,26 @@ export default function BluetoothLobbyScreen() {
             </ScrollView>
 
             <Pressable style={styles.hostBtn} onPress={handleHost}>
-              <Radio size={18} color="#FFFFFF" />
+              <Radio size={17} color="#FFFFFF" />
               <Text style={styles.hostBtnText}>
                 {btState === 'advertising'
-                  ? 'Advertising Match...'
-                  : 'Start Hosting via Bluetooth'}
+                  ? 'ADVERTISING MATCH...'
+                  : 'START HOSTING'}
               </Text>
             </Pressable>
           </View>
         )}
 
-        {/* Simulated BT Link for single-device / Expo Go testing */}
         <Pressable style={styles.simBtn} onPress={handleSimulatedMatch}>
-          <Sparkles size={18} color="#38BDF8" />
+          <View style={styles.simIconCircle}>
+            <Sparkles size={18} color="#FFFFFF" />
+          </View>
           <View style={styles.simTextWrap}>
             <Text style={styles.simTitle}>
               Test with Simulated Bluetooth Link
             </Text>
             <Text style={styles.simDesc}>
-              Try the full Bluetooth game UI, clocks, &amp; protocol on one device
+              Preview the full Bluetooth game UI, clocks, &amp; protocol on one device
             </Text>
           </View>
         </Pressable>
@@ -326,23 +334,23 @@ export default function BluetoothLobbyScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#0E1218',
+    backgroundColor: '#FBF9F6',
   },
   scroll: {
     flex: 1,
   },
   content: {
-    padding: 16,
+    padding: 18,
     gap: 14,
     paddingBottom: 32,
   },
   noticeCard: {
     flexDirection: 'row',
-    backgroundColor: '#2A2111',
-    borderColor: '#78350F',
+    backgroundColor: '#FEF3C7',
+    borderColor: '#FDE68A',
     borderWidth: 1,
-    borderRadius: 12,
-    padding: 12,
+    borderRadius: 16,
+    padding: 13,
     gap: 10,
     alignItems: 'flex-start',
   },
@@ -350,88 +358,96 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   noticeTitle: {
-    color: '#FDE68A',
+    color: '#92400E',
     fontSize: 13.5,
     fontWeight: '700',
   },
   noticeDesc: {
-    color: '#FCD34D',
+    color: '#B45309',
     fontSize: 12,
     marginTop: 2,
     lineHeight: 17,
   },
   card: {
-    backgroundColor: '#161C24',
-    borderRadius: 14,
-    padding: 14,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
+    padding: 16,
     borderWidth: 1,
-    borderColor: '#252E3D',
+    borderColor: '#EFECE6',
     gap: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
+    elevation: 1,
   },
   label: {
-    color: '#94A3B8',
+    color: '#78716C',
     fontSize: 12.5,
     fontWeight: '600',
   },
   input: {
-    backgroundColor: '#0E1218',
-    borderRadius: 10,
+    backgroundColor: '#F7F5F2',
+    borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#2B3547',
-    color: '#F8FAFC',
+    borderColor: '#E7E5E4',
+    color: '#1C1917',
     fontSize: 15,
     fontWeight: '600',
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
   },
   tabRow: {
     flexDirection: 'row',
-    backgroundColor: '#161C24',
-    borderRadius: 12,
-    padding: 4,
-    borderWidth: 1,
-    borderColor: '#252E3D',
-    gap: 4,
+    gap: 10,
   },
   tabBtn: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 10,
-    borderRadius: 9,
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 11,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: '#EFECE6',
     gap: 7,
   },
   tabBtnActive: {
-    backgroundColor: '#1E293B',
+    backgroundColor: '#C79B71',
+    borderColor: '#C79B71',
   },
   tabText: {
-    color: '#64748B',
+    color: '#78716C',
     fontSize: 14,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   tabTextActive: {
-    color: '#F8FAFC',
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
   statusBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: '#142233',
-    borderColor: '#1D4ED8',
+    backgroundColor: '#F5EFE8',
+    borderColor: '#E7D8C9',
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 14,
     padding: 12,
   },
   statusError: {
-    backgroundColor: '#2D1215',
-    borderColor: '#991B1B',
+    backgroundColor: '#FEE2E2',
+    borderColor: '#FECACA',
   },
   statusText: {
-    color: '#E2E8F0',
+    color: '#44403C',
     fontSize: 13,
     flex: 1,
     lineHeight: 18,
+  },
+  statusErrorText: {
+    color: '#991B1B',
   },
   cardHeaderRow: {
     flexDirection: 'row',
@@ -439,7 +455,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   cardTitle: {
-    color: '#F8FAFC',
+    color: '#1C1917',
     fontSize: 16,
     fontWeight: '700',
   },
@@ -447,10 +463,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#0284C7',
-    paddingHorizontal: 14,
+    backgroundColor: '#C79B71',
+    paddingHorizontal: 16,
     paddingVertical: 8,
-    borderRadius: 8,
+    borderRadius: 999,
   },
   scanBtnText: {
     color: '#FFFFFF',
@@ -458,7 +474,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   emptyPeers: {
-    color: '#64748B',
+    color: '#78716C',
     fontSize: 13,
     textAlign: 'center',
     paddingVertical: 20,
@@ -470,11 +486,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#0E1218',
-    padding: 12,
-    borderRadius: 10,
+    backgroundColor: '#F7F5F2',
+    padding: 13,
+    borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#293345',
+    borderColor: '#E7E5E4',
   },
   peerInfo: {
     flexDirection: 'row',
@@ -482,7 +498,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   peerName: {
-    color: '#F8FAFC',
+    color: '#1C1917',
     fontSize: 14.5,
     fontWeight: '700',
   },
@@ -497,103 +513,108 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   rssiText: {
-    color: '#94A3B8',
+    color: '#78716C',
     fontSize: 11.5,
   },
   connectLabel: {
-    color: '#38BDF8',
+    color: '#C79B71',
     fontSize: 13,
     fontWeight: '700',
   },
   subLabel: {
-    color: '#94A3B8',
+    color: '#78716C',
     fontSize: 12.5,
     fontWeight: '600',
     marginTop: 2,
   },
   segmentedRow: {
     flexDirection: 'row',
-    backgroundColor: '#0E1218',
-    borderRadius: 10,
+    backgroundColor: '#F5F2ED',
+    borderRadius: 999,
     padding: 4,
     gap: 4,
   },
   segBtn: {
     flex: 1,
     paddingVertical: 8,
-    borderRadius: 8,
+    borderRadius: 999,
     alignItems: 'center',
   },
   segBtnActive: {
-    backgroundColor: '#273244',
+    backgroundColor: '#1A1715',
   },
   segText: {
-    color: '#64748B',
+    color: '#78716C',
     fontSize: 13.5,
     fontWeight: '600',
   },
   segTextActive: {
-    color: '#F8FAFC',
+    color: '#FFFFFF',
     fontWeight: '700',
   },
   chipRow: {
     gap: 8,
   },
   chip: {
-    backgroundColor: '#0E1218',
-    borderRadius: 10,
+    backgroundColor: '#F5F2ED',
+    borderRadius: 999,
     paddingHorizontal: 14,
     paddingVertical: 8,
-    borderWidth: 1,
-    borderColor: '#27303F',
   },
   chipActive: {
-    borderColor: '#38BDF8',
-    backgroundColor: '#1E293B',
+    backgroundColor: '#C79B71',
   },
   chipLabel: {
-    color: '#CBD5E1',
+    color: '#57534E',
     fontSize: 13.5,
-    fontWeight: '700',
+    fontWeight: '600',
   },
   chipLabelActive: {
-    color: '#38BDF8',
+    color: '#FFFFFF',
+    fontWeight: '700',
   },
   hostBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#0284C7',
-    paddingVertical: 13,
-    borderRadius: 12,
-    marginTop: 4,
+    backgroundColor: '#C79B71',
+    paddingVertical: 14,
+    borderRadius: 999,
+    marginTop: 6,
   },
   hostBtnText: {
     color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 14,
+    fontWeight: '800',
+    letterSpacing: 1.2,
   },
   simBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#132030',
-    borderWidth: 1,
-    borderColor: '#1E3A5F',
-    borderRadius: 14,
-    padding: 14,
+    backgroundColor: '#1A1715',
+    borderRadius: 20,
+    padding: 15,
+  },
+  simIconCircle: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: '#C79B71',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   simTextWrap: {
     flex: 1,
   },
   simTitle: {
-    color: '#7DD3FC',
+    color: '#FFFFFF',
     fontSize: 14.5,
     fontWeight: '700',
   },
   simDesc: {
-    color: '#94A3B8',
+    color: '#A8A29E',
     fontSize: 12,
     marginTop: 2,
   },

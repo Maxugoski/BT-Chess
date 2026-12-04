@@ -30,28 +30,23 @@ export const PlayerBar: React.FC<PlayerBarProps> = ({
   const capturedColor: PieceColor = color === 'w' ? 'b' : 'w';
 
   return (
-    <View
-      style={[
-        styles.container,
-        isActiveTurn && styles.activeContainer,
-      ]}
-    >
+    <View style={[styles.container, isActiveTurn && styles.activeContainer]}>
       <View style={styles.leftSection}>
         <View
           style={[
             styles.avatar,
-            { backgroundColor: color === 'w' ? '#F8FAFC' : '#1E293B' },
+            { backgroundColor: color === 'w' ? '#F7F5F2' : '#1A1715' },
           ]}
         >
           {badge === 'bluetooth' ? (
             <Bluetooth
               size={18}
-              color={color === 'w' ? '#0284C7' : '#38BDF8'}
+              color={color === 'w' ? '#C79B71' : '#FFFFFF'}
             />
           ) : badge === 'ai' ? (
-            <Bot size={18} color={color === 'w' ? '#4F46E5' : '#A78BFA'} />
+            <Bot size={18} color={color === 'w' ? '#603A20' : '#FFFFFF'} />
           ) : (
-            <User size={18} color={color === 'w' ? '#0F172A' : '#E2E8F0'} />
+            <User size={18} color={color === 'w' ? '#1C1917' : '#FFFFFF'} />
           )}
         </View>
 
@@ -104,17 +99,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#171C24',
-    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 9,
-    borderWidth: 1,
-    borderColor: '#252D3A',
+    borderWidth: 1.5,
+    borderColor: '#EFECE6',
     width: '100%',
   },
   activeContainer: {
-    borderColor: '#3B82F6',
-    backgroundColor: '#1B2330',
+    borderColor: '#C79B71',
+    backgroundColor: '#FFFDFB',
   },
   leftSection: {
     flexDirection: 'row',
@@ -125,11 +120,11 @@ const styles = StyleSheet.create({
   avatar: {
     width: 36,
     height: 36,
-    borderRadius: 10,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#E7E5E4',
   },
   info: {
     marginLeft: 10,
@@ -141,7 +136,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   name: {
-    color: '#F1F5F9',
+    color: '#1C1917',
     fontSize: 15,
     fontWeight: '700',
   },
@@ -149,7 +144,7 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: '#22C55E',
+    backgroundColor: '#C79B71',
   },
   capturedRow: {
     flexDirection: 'row',
@@ -162,39 +157,35 @@ const styles = StyleSheet.create({
     marginRight: -2,
   },
   advantage: {
-    color: '#94A3B8',
+    color: '#78716C',
     fontSize: 11,
     fontWeight: '700',
     marginLeft: 5,
   },
   clockBox: {
-    backgroundColor: '#0F131A',
+    backgroundColor: '#F5F2ED',
     paddingHorizontal: 12,
     paddingVertical: 7,
-    borderRadius: 8,
-    borderWidth: 1,
-    borderColor: '#293241',
+    borderRadius: 10,
     minWidth: 78,
     alignItems: 'center',
   },
   clockBoxActive: {
-    backgroundColor: '#1E293B',
-    borderColor: '#60A5FA',
+    backgroundColor: '#1A1715',
   },
   clockBoxLow: {
-    backgroundColor: '#450A0A',
-    borderColor: '#EF4444',
+    backgroundColor: '#DC2626',
   },
   clockText: {
-    color: '#94A3B8',
+    color: '#78716C',
     fontSize: 17,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
   clockTextActive: {
-    color: '#F8FAFC',
+    color: '#FFFFFF',
   },
   clockTextLow: {
-    color: '#FCA5A5',
+    color: '#FFFFFF',
   },
 });

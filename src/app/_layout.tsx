@@ -8,20 +8,21 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <GameProvider>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <Stack
           screenOptions={{
-            headerStyle: { backgroundColor: '#0E1218' },
-            headerTintColor: '#F8FAFC',
+            headerStyle: { backgroundColor: '#FBF9F6' },
+            headerTintColor: '#1C1917',
             headerTitleStyle: { fontWeight: '700' },
-            contentStyle: { backgroundColor: '#0E1218' },
+            headerShadowVisible: false,
+            contentStyle: { backgroundColor: '#FBF9F6' },
             animation: 'slide_from_right',
           }}
         >
           <Stack.Screen name="index" options={{ headerShown: false }} />
           <Stack.Screen
             name="bluetooth"
-            options={{ title: 'Bluetooth Lobby' }}
+            options={{ title: 'Bluetooth Match' }}
           />
           <Stack.Screen name="game" options={{ headerShown: false }} />
         </Stack>

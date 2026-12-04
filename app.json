@@ -11,8 +11,10 @@
       "supportsTablet": true,
       "infoPlist": {
         "NSBluetoothAlwaysUsageDescription": "BT-Chess uses Bluetooth to connect with nearby players for offline multiplayer matches.",
-        "NSBluetoothPeripheralUsageDescription": "BT-Chess uses Bluetooth to host and discover nearby chess matches."
-      }
+        "NSBluetoothPeripheralUsageDescription": "BT-Chess uses Bluetooth to host and discover nearby chess matches.",
+        "ITSAppUsesNonExemptEncryption": false
+      },
+      "bundleIdentifier": "com.maxugoski.BTChess"
     },
     "android": {
       "adaptiveIcon": {
@@ -29,7 +31,8 @@
         "android.permission.BLUETOOTH_ADVERTISE",
         "android.permission.ACCESS_FINE_LOCATION"
       ],
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.maxugoski.BTChess"
     },
     "plugins": [
       "expo-router",
@@ -37,7 +40,10 @@
         "react-native-ble-plx",
         {
           "isBackgroundEnabled": false,
-          "modes": ["central", "peripheral"],
+          "modes": [
+            "central",
+            "peripheral"
+          ],
           "bluetoothAlwaysPermission": "Allow BT-Chess to use Bluetooth for local multiplayer."
         }
       ]
@@ -45,6 +51,16 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "32460433-6f44-4c8d-81ab-d59fc0c34e03"
+      }
     }
   }
 }

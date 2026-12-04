@@ -109,19 +109,19 @@ export default function GameScreen() {
       {/* Top Navigation & Status Bar */}
       <View style={styles.topNav}>
         <Pressable style={styles.iconBtn} onPress={handleLeave}>
-          <ArrowLeft size={20} color="#E2E8F0" />
+          <ArrowLeft size={20} color="#1C1917" />
         </Pressable>
 
         <View style={styles.modePill}>
-          {mode === 'bluetooth' && <Bluetooth size={14} color="#38BDF8" />}
+          {mode === 'bluetooth' && <Bluetooth size={14} color="#C79B71" />}
           <Text style={styles.modePillText}>
             {mode === 'bluetooth'
               ? btService.isSimulated()
                 ? 'Bluetooth (Sim)'
                 : 'Bluetooth Match'
               : mode === 'ai'
-              ? 'vs AI Bot'
-              : 'Pass & Play'}
+              ? 'vs Computer'
+              : 'Two Players'}
           </Text>
           {hasClock && (
             <Text style={styles.tcBadge}>{timeControl.label}</Text>
@@ -132,7 +132,7 @@ export default function GameScreen() {
           style={styles.iconBtn}
           onPress={() => setHistoryVisible(true)}
         >
-          <ListOrdered size={20} color="#E2E8F0" />
+          <ListOrdered size={20} color="#1C1917" />
         </Pressable>
       </View>
 
@@ -227,7 +227,7 @@ export default function GameScreen() {
       {/* Compact Recent Move Strip */}
       <View style={styles.moveStrip}>
         {isAIThinking ? (
-          <Text style={styles.thinkingText}>Thinking...</Text>
+          <Text style={styles.thinkingText}>Computer is thinking...</Text>
         ) : recentMoves.length === 0 ? (
           <Text style={styles.thinkingText}>White to move</Text>
         ) : (
@@ -242,7 +242,7 @@ export default function GameScreen() {
       {/* Bottom Action Bar */}
       <View style={styles.actionBar}>
         <Pressable style={styles.actionBtn} onPress={toggleFlip}>
-          <RotateCw size={19} color="#CBD5E1" />
+          <RotateCw size={19} color="#44403C" />
           <Text style={styles.actionLabel}>Flip</Text>
         </Pressable>
 
@@ -257,7 +257,7 @@ export default function GameScreen() {
           }
           onPress={undoMove}
         >
-          <Undo2 size={19} color="#CBD5E1" />
+          <Undo2 size={19} color="#44403C" />
           <Text style={styles.actionLabel}>Undo</Text>
         </Pressable>
 
@@ -269,7 +269,7 @@ export default function GameScreen() {
           disabled={mode === 'ai' || Boolean(gameResult)}
           onPress={offerDraw}
         >
-          <Handshake size={19} color="#CBD5E1" />
+          <Handshake size={19} color="#44403C" />
           <Text style={styles.actionLabel}>Draw</Text>
         </Pressable>
 
@@ -278,12 +278,11 @@ export default function GameScreen() {
           disabled={Boolean(gameResult)}
           onPress={confirmResign}
         >
-          <Flag size={19} color="#F87171" />
-          <Text style={[styles.actionLabel, { color: '#F87171' }]}>Resign</Text>
+          <Flag size={19} color="#DC2626" />
+          <Text style={[styles.actionLabel, { color: '#DC2626' }]}>Resign</Text>
         </Pressable>
       </View>
 
-      {/* Pawn Promotion Modal */}
       <PromotionModal
         visible={Boolean(pendingPromotion)}
         color={turn}
@@ -291,7 +290,6 @@ export default function GameScreen() {
         onCancel={cancelPromotion}
       />
 
-      {/* Move History & PGN Modal */}
       <MoveHistoryModal
         visible={historyVisible}
         moves={moves}
@@ -304,7 +302,7 @@ export default function GameScreen() {
         <View style={styles.modalBackdrop}>
           <View style={styles.resultCard}>
             <View style={styles.trophyCircle}>
-              <Trophy size={30} color="#FACC15" />
+              <Trophy size={30} color="#C79B71" />
             </View>
             <Text style={styles.resultTitle}>
               {gameResult?.winner === 'draw'
@@ -318,16 +316,16 @@ export default function GameScreen() {
             <View style={styles.resultButtons}>
               <Pressable style={styles.rematchBtn} onPress={requestRematch}>
                 <RefreshCw size={17} color="#FFFFFF" />
-                <Text style={styles.rematchText}>Rematch</Text>
+                <Text style={styles.rematchText}>REMATCH</Text>
               </Pressable>
 
               <Pressable style={styles.pgnBtn} onPress={handleCopyPGN}>
-                <Copy size={17} color="#E2E8F0" />
+                <Copy size={17} color="#1C1917" />
                 <Text style={styles.pgnText}>Copy PGN</Text>
               </Pressable>
 
               <Pressable style={styles.menuBtn} onPress={handleLeave}>
-                <Text style={styles.menuText}>Back to Menu</Text>
+                <Text style={styles.menuText}>Back to Match Menu</Text>
               </Pressable>
             </View>
           </View>
@@ -340,8 +338,8 @@ export default function GameScreen() {
 const styles = StyleSheet.create({
   safe: {
     flex: 1,
-    backgroundColor: '#0E1218',
-    paddingHorizontal: 10,
+    backgroundColor: '#FBF9F6',
+    paddingHorizontal: 12,
     justifyContent: 'space-between',
   },
   topNav: {
@@ -351,50 +349,50 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
   },
   iconBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 10,
-    backgroundColor: '#171D26',
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#252E3D',
+    borderColor: '#EFECE6',
   },
   modePill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 7,
-    backgroundColor: '#171D26',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 20,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#252E3D',
+    borderColor: '#EFECE6',
   },
   modePillText: {
-    color: '#E2E8F0',
-    fontSize: 13,
+    color: '#1C1917',
+    fontSize: 13.5,
     fontWeight: '700',
   },
   tcBadge: {
-    color: '#38BDF8',
-    fontSize: 12,
+    color: '#C79B71',
+    fontSize: 12.5,
     fontWeight: '700',
   },
   offerBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#172536',
-    borderColor: '#0284C7',
+    backgroundColor: '#F5EFE8',
+    borderColor: '#C79B71',
     borderWidth: 1,
-    borderRadius: 10,
+    borderRadius: 14,
     paddingHorizontal: 12,
     paddingVertical: 8,
     marginBottom: 4,
   },
   offerText: {
-    color: '#E0F2FE',
+    color: '#1C1917',
     fontSize: 13,
     fontWeight: '600',
   },
@@ -404,15 +402,15 @@ const styles = StyleSheet.create({
   },
   acceptBtn: {
     backgroundColor: '#16A34A',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
   },
   declineBtn: {
     backgroundColor: '#DC2626',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
   },
   offerBtnText: {
     color: '#FFFFFF',
@@ -431,32 +429,37 @@ const styles = StyleSheet.create({
     minHeight: 28,
   },
   thinkingText: {
-    color: '#94A3B8',
+    color: '#78716C',
     fontSize: 12.5,
     fontWeight: '600',
   },
   moveChip: {
-    backgroundColor: '#171D26',
-    borderRadius: 6,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
     borderWidth: 1,
-    borderColor: '#252E3D',
+    borderColor: '#EFECE6',
   },
   moveChipText: {
-    color: '#CBD5E1',
+    color: '#44403C',
     fontSize: 12,
     fontWeight: '600',
   },
   actionBar: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    backgroundColor: '#151A22',
-    borderRadius: 14,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
     paddingVertical: 10,
-    marginBottom: 6,
+    marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#232B38',
+    borderColor: '#EFECE6',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.04,
+    shadowRadius: 6,
+    elevation: 2,
   },
   actionBtn: {
     alignItems: 'center',
@@ -467,45 +470,43 @@ const styles = StyleSheet.create({
     opacity: 0.35,
   },
   actionLabel: {
-    color: '#CBD5E1',
+    color: '#44403C',
     fontSize: 11.5,
     fontWeight: '600',
   },
   modalBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.72)',
+    backgroundColor: 'rgba(28, 25, 23, 0.55)',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
   },
   resultCard: {
-    backgroundColor: '#161C24',
-    borderRadius: 20,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 24,
     padding: 24,
     width: '100%',
     maxWidth: 340,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#2B3547',
+    borderColor: '#EFECE6',
   },
   trophyCircle: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: '#2B2312',
+    width: 62,
+    height: 62,
+    borderRadius: 31,
+    backgroundColor: '#F5EFE8',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
-    borderWidth: 1,
-    borderColor: '#713F12',
   },
   resultTitle: {
-    color: '#F8FAFC',
+    color: '#1C1917',
     fontSize: 22,
     fontWeight: '800',
   },
   resultReason: {
-    color: '#94A3B8',
+    color: '#78716C',
     fontSize: 14,
     textAlign: 'center',
     marginTop: 6,
@@ -520,28 +521,29 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#0284C7',
-    paddingVertical: 13,
-    borderRadius: 12,
+    backgroundColor: '#C79B71',
+    paddingVertical: 14,
+    borderRadius: 999,
   },
   rematchText: {
     color: '#FFFFFF',
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 14.5,
+    fontWeight: '800',
+    letterSpacing: 1.2,
   },
   pgnBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: '#232C3B',
+    backgroundColor: '#F7F5F2',
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 999,
     borderWidth: 1,
-    borderColor: '#374357',
+    borderColor: '#E7E5E4',
   },
   pgnText: {
-    color: '#E2E8F0',
+    color: '#1C1917',
     fontSize: 14.5,
     fontWeight: '700',
   },
@@ -550,7 +552,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   menuText: {
-    color: '#94A3B8',
+    color: '#78716C',
     fontSize: 14,
     fontWeight: '600',
   },
